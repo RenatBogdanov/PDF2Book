@@ -1,21 +1,28 @@
 # PDF2Book
 
-**PDF2Book** — утилита на Python для подготовки PDF к печати в виде сложенной брошюры (saddle stitch).
+**PDF2Book** is a lightweight Python utility that prepares PDF documents for saddle-stitched booklet printing.
 
-Программа переставляет страницы в последовательность для двусторонней печати и добавляет пустые страницы, если их количество не делится на четыре.
+It reorders pages into booklet imposition order and inserts blank pages when needed so the final page count is a multiple of four.
 
-## Возможности
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
 
-- Правильная раскладка страниц для печати брошюрой.
-- Автоматическое дополнение до ближайшего числа, кратного четырём.
-- Сохранение метаданных исходного PDF.
-- Поддержка PDF, защищённых паролем.
-- Атомарная запись результата: при ошибке не остаётся частично записанного файла.
-- Понятные сообщения об ошибках и код завершения для автоматизации.
+## Features
 
-## Требования и установка
+- Correct page ordering for booklet printing.
+- Automatic padding to the next multiple of four pages.
+- Preserves source PDF metadata.
+- Supports password-protected PDFs.
+- Atomic output writing helps prevent partially written files.
+- Clear error messages and non-zero exit codes for scripting.
 
-Python 3.9+ и библиотека [pypdf](https://pypi.org/project/pypdf/).
+## Requirements
+
+- Python 3.10 or newer.
+- [pypdf](https://pypi.org/project/pypdf/).
+
+## Installation
+
+Install from source:
 
 ```bash
 git clone https://github.com/RenatBogdanov/PDF2Book.git
@@ -23,42 +30,67 @@ cd PDF2Book
 python -m pip install .
 ```
 
-Либо установите зависимость отдельно: `python -m pip install -r requirements.txt`.
+Or install the dependency directly:
 
-## Использование
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Usage
 
 ```bash
 pdf2book input.pdf booklet.pdf
 ```
 
-Или напрямую: `python pdf2book.py input.pdf booklet.pdf`.
+You can also run the script without installing the package:
 
-Для защищённого файла: `pdf2book input.pdf booklet.pdf --password "your-password"`.
+```bash
+python pdf2book.py input.pdf booklet.pdf
+```
 
-Справка: `pdf2book --help`.
+For an encrypted PDF:
 
-## Принцип раскладки
+```bash
+pdf2book input.pdf booklet.pdf --password "your-password"
+```
 
-Для документа из восьми страниц порядок в выходном PDF будет таким:
+Show all available options:
 
-| Лист | Сторона | Левая страница | Правая страница |
+```bash
+pdf2book --help
+```
+
+## How page imposition works
+
+For an eight-page document, the output PDF uses this page sequence:
+
+| Sheet | Side | Left page | Right page |
 | --- | --- | ---: | ---: |
-| 1 | Внешняя | 8 | 1 |
-| 1 | Внутренняя | 2 | 7 |
-| 2 | Внешняя | 6 | 3 |
-| 2 | Внутренняя | 4 | 5 |
+| 1 | Outside | 8 | 1 |
+| 1 | Inside | 2 | 7 |
+| 2 | Outside | 6 | 3 |
+| 2 | Inside | 4 | 5 |
 
-Итоговая последовательность: `8, 1, 2, 7, 6, 3, 4, 5`. Документ из пяти страниц будет дополнен тремя пустыми страницами.
+The resulting sequence is `8, 1, 2, 7, 6, 3, 4, 5`. A five-page source document is padded with three blank pages to make eight pages.
 
-> **Важно:** PDF2Book меняет только порядок страниц. Утилита не размещает две страницы на одном физическом листе и не масштабирует их. В настройках принтера выберите двустороннюю печать и подходящий режим переворота (обычно по короткому краю). Настройки зависят от принтера и драйвера.
+> **Note:** PDF2Book only reorders PDF pages. It does not place multiple document pages on one physical sheet (N-up layout), nor does it scale pages to paper size. In your printer settings, enable duplex printing and choose the appropriate binding/flip option (often short-edge flip). The exact setting depends on your printer and driver.
 
-## Разработка и тесты
+## Development and tests
+
+Install in editable mode:
 
 ```bash
 python -m pip install -e .
+```
+
+Run the test suite:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-## Лицензия
+GitHub Actions runs the tests on Python 3.10, 3.11, and 3.13.
 
-MIT. См. [LICENSE](LICENSE).
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
