@@ -7,7 +7,7 @@ name = "pdf2book"
 version = "1.0.0"
 description = "Prepare PDF files for booklet printing"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Renat Bogdanov" }]
 dependencies = ["pypdf>=4.0,<7"]

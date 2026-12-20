@@ -16,7 +16,7 @@ class BookletOrderTests(unittest.TestCase):
     def test_padding(self):
         self.assertEqual(booklet_page_order(1), [None, 0, None, None])
         self.assertEqual(booklet_page_order(3), [None, 0, 1, 2])
-        self.assertEqual(booklet_page_order(5), [None, 0, 1, 4, 3, 2, None, None])
+        self.assertEqual(booklet_page_order(5), [None, 0, 1, None, None, 2, 3, 4])
 
     def test_invalid_counts(self):
         self.assertEqual(booklet_page_order(0), [])
